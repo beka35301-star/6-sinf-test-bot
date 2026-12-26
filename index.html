@@ -25,7 +25,7 @@
 </main>
 <script>
 const subjects=[['Ona tili','📝'],['Matematika','➗'],['Ingliz tili','🇬🇧'],['Tabiiy fanlar','🌿'],['Rus tili','🇷🇺'],['Adabiyot','📖'],['Tarix','🏛️'],['Tarbiya','🤝']];
-let samples={};let bankReady=false;fetch('./questions%20(1).json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{samples=j;bankReady=true;}).catch(e=>{console.error(e);alert('Savollar fayli yuklanmadi. GitHubdagi questions (1).json faylini tekshiring.');});
+let samples={};let bankReady=false;fetch('./questions.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{samples=j;bankReady=true;}).catch(e=>{console.error(e);alert('Savollar fayli yuklanmadi. GitHubdagi questions (1).json faylini tekshiring.');});
 const $=id=>document.getElementById(id);let user=localStorage.getItem('six_name')||'',data=JSON.parse(localStorage.getItem('six_data')||'{}'),quiz=[],qi=0,answered=false,current='';
 function save(){localStorage.setItem('six_data',JSON.stringify(data));$('points').textContent=data.points||0;$('done').textContent=data.done||0;$('right').textContent=data.right||0}
 function showPage(p){['subjects','quiz','ranking','transfer','groups'].forEach(x=>$(x).classList.toggle('hidden',x!==p))}
